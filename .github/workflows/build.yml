@@ -14,8 +14,10 @@ jobs:
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: 3
-    - name: Remove outdated Gemfile.lock
-      run: rm -f Gemfile.lock
+    - name: Regenerate Gemfile.lock
+      run: |
+        rm -f Gemfile.lock
+        bundle install
     - uses: limjh16/jekyll-action-ts@v2
       with:
         enable_cache: false
